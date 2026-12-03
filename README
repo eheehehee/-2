@@ -1,0 +1,13 @@
+import nltk
+from nltk.corpus import gutenberg
+from nltk.collocations import BigramCollocationFinder, BigramAssocMeasures
+nltk.download('gutenberg')
+words = gutenberg.words('bryant-stories.txt')
+words = [word for word in words if word.islower()]
+finder = BigramCollocationFinder.from_words(words)
+finder.apply_freq_filter(3)
+bigram_measures = BigramAssocMeasures()
+best_bigrams = finder.nbest(bigram_measures.pmi, 10)
+print("10 лучших биграмм по PMI:")
+for bigram in best_bigrams:
+  print(bigram)
